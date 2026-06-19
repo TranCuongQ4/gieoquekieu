@@ -1,0 +1,345 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', 'Times New Roman', serif;
+    background: #1a1410;
+    position: relative;
+}
+
+/* BACKGROUND */
+.bg-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('nenboi.png') no-repeat center center / cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 20px 16px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.15);
+}
+
+/* ===== TIÊU ĐỀ ===== */
+h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #f7e3b2;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.8), 0 2px 0 #5a3f1f;
+    letter-spacing: 6px;
+    margin-bottom: 12px;
+    font-family: 'Times New Roman', serif;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* ===== SLOGAN - CHỮ TRẮNG ===== */
+.slogan-text {
+    font-size: 0.95rem;
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.6;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 1px 4px rgba(0, 0, 0, 0.8);
+    margin-bottom: 16px;
+    padding: 0 10px;
+    font-family: 'Times New Roman', serif;
+    font-style: italic;
+    letter-spacing: 1px;
+    transition: opacity 0.5s ease, transform 0.5s ease, max-height 0.5s ease, margin 0.5s ease;
+}
+
+.slogan-text.hidden {
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    max-height: 0;
+    margin-bottom: 0;
+    overflow: hidden;
+    padding: 0 10px;
+}
+
+/* ===== FRAME WRAPPER ===== */
+.frame-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+/* ===== KHUNG ẢNH ===== */
+.frame {
+    width: 240px;
+    height: 300px;
+    background: rgba(60, 40, 20, 0.5);
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7), inset 0 0 30px rgba(0, 0, 0, 0.3);
+    border: 3px solid #8b6b40;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: none;
+}
+
+/* KHUNG KHÔNG LẮC - CHỈ ẢNH LẮC */
+.box-image {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+    border-radius: 20px;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    display: block;
+    position: relative;
+}
+
+/* ẢNH LẮC */
+.box-image.shake {
+    animation: shakeImage 1.2s ease-in-out infinite;
+}
+
+@keyframes shakeImage {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    5% { transform: rotate(15deg) scale(1.02); }
+    15% { transform: rotate(-12deg) scale(0.98); }
+    25% { transform: rotate(10deg) scale(1.01); }
+    35% { transform: rotate(-8deg) scale(0.99); }
+    45% { transform: rotate(6deg) scale(1.01); }
+    55% { transform: rotate(-4deg); }
+    65% { transform: rotate(3deg); }
+    75% { transform: rotate(-2deg); }
+    85% { transform: rotate(1deg); }
+    95% { transform: rotate(-1deg); }
+}
+
+.box-image.hidden {
+    opacity: 0;
+    transform: scale(0.6) !important;
+    animation: none !important;
+    pointer-events: none;
+}
+
+/* ẢNH QUẺ XĂM HIỆN RA VÀ GIỮ LẠI */
+.box-image.fade-in {
+    animation: fadeInScale 0.6s ease forwards;
+}
+
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-10deg);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.08) rotate(2deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* ===== SPEECH BUBBLE - KHUNG LỜI NGƯỜI NÓI ===== */
+.speech-bubble {
+    position: relative;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 16px;
+    padding: 10px 20px;
+    margin-top: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    border: 2px solid #d4a853;
+    transition: opacity 0.5s ease, transform 0.5s ease, max-height 0.5s ease;
+    max-height: 80px;
+}
+
+.speech-bubble.hidden {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+    pointer-events: none;
+    max-height: 0;
+    padding: 0 20px;
+    margin-top: 0;
+    overflow: hidden;
+    border: none;
+}
+
+.bubble-text {
+    font-size: 0.95rem;
+    color: #2d1f10;
+    font-family: 'Times New Roman', serif;
+    font-style: italic;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+/* Đuôi của speech bubble (hình tam giác hướng lên) */
+.bubble-tail {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 14px solid rgba(255, 255, 255, 0.92);
+    filter: drop-shadow(0 -2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* ===== KHUNG THƠ - KHÔNG GIỚI HẠN CHIỀU CAO ===== */
+.poem-box {
+    width: 100%;
+    max-width: 380px;
+    background: rgba(245, 235, 210, 0.93);
+    border-radius: 20px;
+    padding: 20px 22px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), inset 0 2px 8px rgba(255, 215, 140, 0.3);
+    border: 2px solid #b5894a;
+    margin-bottom: 16px;
+    animation: fadeInUp 0.6s ease;
+    overflow: visible;
+}
+
+.poem-content {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #2d1f10;
+    font-family: 'Times New Roman', serif;
+    text-align: center;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ===== NÚT GIEO LẠI ===== */
+.btn-reset {
+    background: #c79a5e;
+    border: none;
+    padding: 14px 44px;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #1f140a;
+    box-shadow: 0 6px 0 #6f4a1f, 0 8px 20px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transition: 0.08s linear;
+    letter-spacing: 2px;
+    background: linear-gradient(180deg, #eac386, #b8853e);
+    font-family: 'Times New Roman', serif;
+    width: 80%;
+    max-width: 260px;
+    margin-top: 4px;
+    display: none;
+}
+
+.btn-reset:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #6f4a1f;
+}
+
+.btn-reset.show {
+    display: block;
+    animation: fadeInUp 0.4s ease;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    margin-top: 20px;
+    padding: 10px 0 4px;
+    letter-spacing: 1px;
+    font-family: 'Segoe UI', sans-serif;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2rem;
+    }
+    .frame {
+        width: 200px;
+        height: 250px;
+    }
+    .slogan-text {
+        font-size: 0.8rem;
+    }
+    .bubble-text {
+        font-size: 0.8rem;
+        white-space: normal;
+    }
+    .speech-bubble {
+        padding: 8px 16px;
+    }
+    .poem-box {
+        padding: 16px 18px;
+    }
+    .poem-content {
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+    .btn-reset {
+        padding: 12px 32px;
+        font-size: 1.1rem;
+    }
+    .footer {
+        font-size: 0.6rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .frame {
+        width: 170px;
+        height: 210px;
+    }
+    h1 {
+        font-size: 1.6rem;
+    }
+    .slogan-text {
+        font-size: 0.7rem;
+    }
+    .bubble-text {
+        font-size: 0.7rem;
+    }
+    .poem-content {
+        font-size: 0.78rem;
+    }
+}

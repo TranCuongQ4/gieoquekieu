@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gieo Quẻ Kiều</title>
+	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛩</text></svg>" />
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛩</text></svg>" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-layer"></div>
+
+    <!-- Nhạc nền loop -->
+    <audio id="bgMusic" src="nhacboikieu.mp3" loop preload="auto"></audio>
+
+    <div class="container">
+        <!-- Tiêu đề -->
+        <h1>Gieo Quẻ Kiều</h1>
+
+        <!-- Câu thơ chữ trắng (hiện mặc định) -->
+        <div class="slogan-text" id="sloganText">
+            Vận Mệnh Can Chi Do Tâm Tác<br />
+            Tu Dưỡng Đức Bền Vạn Sự An
+        </div>
+
+        <!-- Khung chứa ảnh + speech bubble -->
+        <div class="frame-wrapper">
+            <div class="frame" id="frame">
+                <img src="hopxam.png" alt="Hộp xăm" class="box-image" id="boxImage" />
+            </div>
+            <!-- Speech Bubble - Lời người nói -->
+            <div class="speech-bubble" id="speechBubble">
+                <span class="bubble-text">Nhấn vào ảnh để gieo quẻ nhé...!</span>
+                <div class="bubble-tail"></div>
+            </div>
+        </div>
+
+        <!-- Khung hiển thị thơ -->
+        <div class="poem-box" id="poemBox" style="display: none;">
+            <div class="poem-content" id="poemContent"></div>
+        </div>
+
+        <!-- Nút gieo lại -->
+        <button class="btn-reset" id="resetBtn">Gieo Quẻ Mới</button>
+
+        <!-- Footer -->
+        <div class="footer" id="footer">
+            Thiết Kế Trần Cường - Zalo: 0907860662
+        </div>
+    </div>
+
+    <audio id="shakeSound" src="lacxam.mp3" preload="auto"></audio>
+    <script src="truyenkieu.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
